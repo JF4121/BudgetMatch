@@ -387,7 +387,7 @@ export default function SavingsPlannerPage() {
                 }}
                 keyboardType="decimal-pad"
               />
-              {isFormValid.contribution ? <></> : <Text style={styles.errorText}>Please enter a valid contribution.</Text>}
+              {isFormValid.contribution ? <></> : <Text style={styles.errorText}>Please enter a contribution amount between 1 and {contributionRemaining}.</Text>}
 
               <Text style={styles.modalLabel}>Priority</Text>
               <View style={styles.priorityPanel}>
@@ -490,7 +490,7 @@ export default function SavingsPlannerPage() {
                 }}
                 keyboardType="decimal-pad"
               />
-              {isFormValid.contribution ? <></> : <Text style={styles.errorText}>Please enter a valid contribution.</Text>}
+              {isFormValid.contribution ? <></> : <Text style={styles.errorText}>Please enter a contribution amount between 1 and {contributionRemaining}.</Text>}
 
               <Text style={styles.modalLabel}>Priority</Text>
               <View style={styles.priorityPanel}>

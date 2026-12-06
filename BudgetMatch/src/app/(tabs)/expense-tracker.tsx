@@ -225,6 +225,16 @@ export default function ExpenseTrackerPage() {
     monthTotals.push(totals);
   }
 
+  // Calculate avg monthly spending change for each category
+  const categoryTrends: Record<string, number> = {};
+
+  for (let i = 0; i < chartCategories.length; i++) {
+    const totals = monthTotals[i];
+
+    const averageMonthlyChange = totals.length > 1 ? (totals[totals.length - 1] - totals[0]) / (totals.length - 1) : 0;
+    categoryTrends[chartCategories[i]] = averageMonthlyChange;
+  }
+
   // position month amount on the line chart
   const getChartX = (monthIndex: number) => 40 + monthIndex * 50;
   const getChartY = (value: number) => 165 - (value / highestTotal) * 150;
@@ -349,11 +359,22 @@ export default function ExpenseTrackerPage() {
                       </View>
                     </View>
                     <View style={styles.categoryValues}>
-                      <Text style={styles.categoryAmount}>${item.total.toFixed(2)}</Text>
-                      <Text style={styles.categoryPercentage}>
-                        {((item.total / totalSpent) * 100).toFixed(1)}%
+                    <View style={styles.categoryAmountRow}>
+                      <Text style={styles.categoryAmount}>
+                        ${item.total.toFixed(2)}
                       </Text>
+
+                      {categoryTrends[item.category] > 0 ? (
+                        <Text style={styles.categoryTrendUp}>↗</Text>
+                      ) : categoryTrends[item.category] < 0 ? (
+                        <Text style={styles.categoryTrendDown}>↘</Text>
+                      ) : null}
                     </View>
+
+                    <Text style={styles.categoryPercentage}>
+                      {((item.total / totalSpent) * 100).toFixed(1)}%
+                    </Text>
+                  </View>
                   </View>;
                 })}
               </View>
@@ -659,6 +680,22 @@ const styles = StyleSheet.create({
   categoryValues: {
     alignItems: 'flex-end',
     minWidth: 100,
+  },
+  categoryAmountRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 6,
+  },
+  categoryTrendUp: {
+    color: '#2ECC71',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  categoryTrendDown: {
+    color: '#E74C3C',
+    fontSize: 18,
+    fontWeight: 'bold',
   },
   categoryAmount: {
     color: '#FFFFFF',

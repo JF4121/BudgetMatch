@@ -131,6 +131,8 @@ export default function BudgetBuilderPage() {
 
     setNotificationModalShown(false);
 
+    Alert.alert('Success', 'Budget created successfully');
+
     setBudgetingCategory('');
     setAmount('');
     setSpendingCategory('');
@@ -188,6 +190,8 @@ export default function BudgetBuilderPage() {
 
     setBudgets(updatedBudgets);
     setEditModalShown(false);
+
+    Alert.alert('Success', 'Budget modified successfully');
 
     setBudgetingCategory('');
     setAmount('');
